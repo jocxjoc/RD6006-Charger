@@ -1,0 +1,22 @@
+name: Build RD6006 Charger
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pyinstaller rd6006
+      - run: python -m PyInstaller --onefile --name "RD6006 Charger" --hidden-import rd6006 --hidden-import minimalmodbus --hidden-import serial rd6006_charger_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RD6006-Charger-${{ matrix.os }}
+          path: dist/*
