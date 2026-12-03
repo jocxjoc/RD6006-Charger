@@ -1,0 +1,35 @@
+name: Build RD6006 Charger
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build Windows App
+        run: .\build_windows.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RD6006-Charger-Windows
+          path: dist/RD6006 Charger.exe
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build Mac App
+        run: |
+          chmod +x build_mac.command
+          ./build_mac.command
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RD6006-Charger-Mac
+          path: dist/RD6006 Charger*
